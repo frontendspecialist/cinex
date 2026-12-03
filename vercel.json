@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/((?!robots\\.txt|sitemap\\.xml|sitemap\\.html).*)", "destination": "/index.html" }
+  ]
+}
