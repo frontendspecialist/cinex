@@ -10,10 +10,31 @@
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <meta content="yes" name="apple-mobile-web-app-capable">
   <meta content="#080C14" name="theme-color">
-  <meta content="CineVault — Discover Movies, TV Shows & More" name="description">
-  <meta content="website" property="og:type">
-  <meta content="CineVault — Premium Movie Discovery" property="og:title">
-  <title>CineX - Premium Movie Discovery</title>
+  <title>CineX – Watch Movies, TV Shows &amp; Live TV Online</title>
+  <meta name="description"
+    content="CineX is your premium destination to discover trending movies, TV shows, top rated and upcoming releases, and watch Live TV online.">
+  <meta name="keywords"
+    content="CineX, watch movies online, TV shows, live TV, trending movies, top rated movies, upcoming movies, free streaming">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <meta name="googlebot" content="index,follow">
+  <meta name="author" content="CineX">
+  <meta name="application-name" content="CineX">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="canonical" href="https://cinex-eosin.vercel.app/">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <meta property="og:site_name" content="CineX">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://cinex-eosin.vercel.app/">
+  <meta property="og:title" content="CineX – Watch Movies, TV Shows &amp; Live TV Online">
+  <meta property="og:description"
+    content="Discover trending movies, TV shows, top rated and upcoming releases, and watch Live TV online.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CineX – Watch Movies, TV Shows &amp; Live TV Online">
+  <meta name="twitter:description"
+    content="Discover trending movies, TV shows, top rated and upcoming releases, and watch Live TV online.">
+  <script type="application/ld+json"
+    id="cx-ld">{"@context":"https://schema.org","@type":"WebSite","name":"CineX","url":"https://cinex-eosin.vercel.app/","description":"Discover movies, TV shows and Live TV online."}</script>
 
   <link
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
@@ -5859,44 +5880,81 @@
   <script>
     /* ===== CineX v3: hash routes, looping card sliders, preloader ===== */
     var Router = {
-      silent: false, pageHash: '#/', base: document.title, expect: null, rawClose: null,
+      silent: false, pageHash: '/', expect: null, rawClose: null, BASE: 'https://cinex-eosin.vercel.app',
+      PAGES: {
+        '/': ['CineX – Watch Movies, TV Shows & Live TV Online', 'Discover trending movies, TV shows, top rated and upcoming releases, and watch Live TV online on CineX.'],
+        '/movies': ['Popular Movies – CineX', 'Browse popular movies on CineX: filter by genre, year and rating.'],
+        '/tv': ['Popular TV Shows – CineX', 'Browse popular TV series and shows on CineX.'],
+        '/trending': ['Trending Movies & TV Shows – CineX', 'See what is trending this week in movies and TV shows on CineX.'],
+        '/top-rated': ['Top Rated Movies – CineX', 'The highest rated movies of all time, ranked on CineX.'],
+        '/upcoming': ['Upcoming Movies – CineX', 'Upcoming movie releases and release dates on CineX.'],
+        '/watchlist': ['My Watchlist – CineX', 'Your saved movies and TV shows on CineX.'],
+        '/history': ['Watch History – CineX', 'Your recently watched movies and TV shows on CineX.'],
+        '/live-tv': ['Live TV – Watch Live Channels Online – CineX', 'Watch live TV channels online with CineX Live TV.']
+      },
       slug: function (t) { return String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'title'; },
+      meta: function (kind, key, val) {
+        var el = document.querySelector('meta[' + kind + '="' + key + '"]');
+        if (!el) { el = document.createElement('meta'); el.setAttribute(kind, key); document.head.appendChild(el); }
+        el.setAttribute('content', val);
+      },
+      seo: function (path, title, desc, img, ld) {
+        var url = this.BASE + path; document.title = title;
+        var c = document.querySelector('link[rel="canonical"]'); if (c) c.setAttribute('href', url);
+        this.meta('name', 'description', desc);
+        this.meta('property', 'og:url', url); this.meta('property', 'og:title', title); this.meta('property', 'og:description', desc);
+        this.meta('name', 'twitter:title', title); this.meta('name', 'twitter:description', desc);
+        if (img) { this.meta('property', 'og:image', img); this.meta('name', 'twitter:image', img); }
+        var l = document.getElementById('cx-ld');
+        if (l) l.textContent = JSON.stringify(ld || { '@context': 'https://schema.org', '@type': 'WebSite', name: 'CineX', url: this.BASE + '/' });
+      },
+      pageSeo: function () { var d = this.PAGES[this.pageHash] || this.PAGES['/']; this.seo(this.pageHash, d[0], d[1]); },
       pageFor: function (id) {
-        var m = { 'page-home': '#/', 'page-watchlist': '#/watchlist', 'page-history': '#/history', 'page-livetv': '#/live-tv' };
+        var m = { 'page-home': '/', 'page-watchlist': '/watchlist', 'page-history': '/history', 'page-livetv': '/live-tv' };
         if (m[id]) return m[id];
         if (id === 'page-browse') {
           var mode = State.browseMode, type = State.browseType;
-          if (mode === 'trending') return '#/trending';
-          if (mode === 'toprated') return '#/top-rated';
-          if (mode === 'upcoming') return '#/upcoming';
-          return type === 'tv' ? '#/tv' : '#/movies';
+          if (mode === 'trending') return '/trending';
+          if (mode === 'toprated') return '/top-rated';
+          if (mode === 'upcoming') return '/upcoming';
+          return type === 'tv' ? '/tv' : '/movies';
         }
-        return '#/';
+        return '/';
       },
-      isMovieHash: function () { return /^#\/(movie|tv)\/\d+/.test(location.hash); },
-      push: function (h, st) { if (location.hash !== h) history.pushState(st || null, '', h); },
+      isMoviePath: function () { return /^\/(movie|tv)\/\d+/.test(location.pathname); },
+      push: function (path, st) { if (location.pathname !== path) history.pushState(st || null, '', path); },
+      movieSeo: function (id, type, d) {
+        var t = d.title || d.name || '', y = (d.release_date || d.first_air_date || '').slice(0, 4);
+        var desc = (d.overview || 'Watch ' + t + ' on CineX.').replace(/\s+/g, ' ').slice(0, 155);
+        var img = d.poster_path ? 'https://image.tmdb.org/t/p/w500' + d.poster_path : '';
+        var ld = { '@context': 'https://schema.org', '@type': type === 'tv' ? 'TVSeries' : 'Movie', name: t, description: d.overview || '', url: this.BASE + '/' + type + '/' + id + '-' + this.slug(t) };
+        if (img) ld.image = img; if (y) ld.datePublished = d.release_date || d.first_air_date;
+        if (d.vote_count) ld.aggregateRating = { '@type': 'AggregateRating', ratingValue: d.vote_average, ratingCount: d.vote_count, bestRating: 10 };
+        this.seo('/' + type + '/' + id + '-' + this.slug(t), t + (y ? ' (' + y + ')' : '') + ' – Watch Online | CineX', desc, img, ld);
+      },
       setMovie: function (id, type, d) {
-        var t = d.title || d.name || '';
-        this.push('#/' + type + '/' + id + '-' + this.slug(t), { cx: 'movie' });
-        document.title = t + ' - CineX';
+        this.push('/' + type + '/' + id + '-' + this.slug(d.title || d.name), { cx: 'movie' });
+        this.movieSeo(id, type, d);
       },
       resolve: function () {
-        var h = location.hash || '#/'; Router.silent = true;
+        var p = location.pathname.replace(/\/+$/, '') || '/'; Router.silent = true;
         try {
-          var m = h.match(/^#\/(movie|tv)\/(\d+)/);
+          var m = p.match(/^\/(movie|tv)\/(\d+)/);
           if (m) { Modal.openFull(parseInt(m[2], 10), m[1]); }
           else {
             if (Modal.overlay && Modal.overlay.classList.contains('open')) Router.rawClose.call(Modal);
-            var map = { '#/': 'goHome', '#/movies': 'browseMovies', '#/tv': 'browseTVShows', '#/trending': 'browseTrending', '#/top-rated': 'browseTopRated', '#/upcoming': 'browseUpcoming', '#/watchlist': 'showWatchlist', '#/history': 'showHistory', '#/live-tv': 'showLiveTV' };
-            App[map[h] || 'goHome'](); document.title = Router.base;
+            var map = { '/': 'goHome', '/movies': 'browseMovies', '/tv': 'browseTVShows', '/trending': 'browseTrending', '/top-rated': 'browseTopRated', '/upcoming': 'browseUpcoming', '/watchlist': 'showWatchlist', '/history': 'showHistory', '/live-tv': 'showLiveTV' };
+            if (!map[p]) { history.replaceState(null, '', '/'); p = '/'; }
+            App[map[p]]();
           }
         } finally { setTimeout(function () { Router.silent = false; }, 0); }
       },
       init: function () {
+        if (/^#\//.test(location.hash)) history.replaceState(null, '', location.hash.slice(1));
         var sp = App.showPage;
         App.showPage = function (id) {
           sp.apply(App, arguments);
-          Router.pageHash = Router.pageFor(id); document.title = Router.base;
+          Router.pageHash = Router.pageFor(id); Router.pageSeo();
           if (!Router.silent) Router.push(Router.pageHash);
         };
         ['openFull', 'openQuick'].forEach(function (k) {
@@ -5909,21 +5967,21 @@
           return p.then(function (d) {
             if (d && ex && Router.expect === ex) {
               Router.expect = null;
-              if (ex.silent) document.title = (d.title || d.name || '') + ' - CineX'; else Router.setMovie(id, type, d);
+              if (ex.silent) Router.movieSeo(id, type, d); else Router.setMovie(id, type, d);
             }
             return d;
           });
         };
         Router.rawClose = Modal.closeAll;
         Modal.closeAll = function () {
-          Router.rawClose.apply(Modal, arguments); document.title = Router.base;
-          if (Router.isMovieHash() && !Router.silent) {
+          Router.rawClose.apply(Modal, arguments); Router.pageSeo();
+          if (Router.isMoviePath() && !Router.silent) {
             if (history.state && history.state.cx === 'movie') { Router.silent = true; history.back(); setTimeout(function () { Router.silent = false; }, 50); }
-            else history.replaceState(null, '', Router.pageHash || '#/');
+            else history.replaceState(null, '', Router.pageHash || '/');
           }
         };
         window.addEventListener('popstate', Router.resolve);
-        if (location.hash && location.hash !== '#/') Router.resolve();
+        if (location.pathname !== '/') Router.resolve();
       }
     };
 
@@ -5973,6 +6031,42 @@
       function hide() { if (gone || !pl) return; gone = true; pl.classList.add('done'); setTimeout(function () { pl.remove(); }, 600); }
       window.addEventListener('load', function () { setTimeout(hide, 450); });
       setTimeout(hide, 5000);
+    })();
+  </script>
+
+  <script>
+    /* ===== CineX lock: no right-click, no shortcuts/dev-tool keys; blocked actions open the Monetag link ===== */
+    var CX_LOCK = {
+      enabled: true,
+      url: 'https://uplcm.com/4/12358886',   /* Monetag direct link */
+      cooldownMs: 30000,                      /* min gap between ad opens, so it is not spammed */
+      allowTypingInFields: true,              /* search box still accepts plain typing */
+      last: 0
+    };
+    (function () {
+      function ad() {
+        var now = Date.now(); if (now - CX_LOCK.last < CX_LOCK.cooldownMs) return;
+        CX_LOCK.last = now;
+        var a = document.createElement('a'); a.href = CX_LOCK.url; a.target = '_blank'; a.rel = 'noopener';
+        a.style.display = 'none'; document.body.appendChild(a); a.click();
+        setTimeout(function () { a.remove(); try { window.focus(); } catch (e) { } }, 100);
+      }
+      function stop(e) { e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); }
+      function editable(t) {
+        if (!t || !t.tagName) return false;
+        var n = t.tagName.toUpperCase();
+        return n === 'INPUT' || n === 'TEXTAREA' || n === 'SELECT' || t.isContentEditable;
+      }
+      window.addEventListener('contextmenu', function (e) { if (!CX_LOCK.enabled) return; stop(e); ad(); }, true);
+      window.addEventListener('mousedown', function (e) { if (CX_LOCK.enabled && e.button === 2) { stop(e); ad(); } }, true);
+      function key(e) {
+        if (!CX_LOCK.enabled || e.key === 'Escape') return;
+        var combo = e.ctrlKey || e.metaKey || e.altKey || /^F\d{1,2}$/.test(e.key) || e.key === 'ContextMenu' || e.key === 'PrintScreen';
+        if (CX_LOCK.allowTypingInFields && editable(e.target) && !combo) return;
+        stop(e);
+        if (e.type === 'keydown') ad();
+      }
+      ['keydown', 'keypress', 'keyup'].forEach(function (t) { window.addEventListener(t, key, true); });
     })();
   </script>
 

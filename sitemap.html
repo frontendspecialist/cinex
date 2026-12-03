@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sitemap – CineX</title>
+  <meta name="description"
+    content="All CineX pages and routes: movies, TV shows, trending, top rated, upcoming and Live TV.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://cinex-eosin.vercel.app/sitemap.html">
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: #080C14;
+      color: #e8ecf4;
+      padding: 24px;
+      line-height: 1.6
+    }
+
+    main {
+      max-width: 900px;
+      margin: auto
+    }
+
+    h1 {
+      font-size: 26px
+    }
+
+    h2 {
+      margin-top: 28px;
+      font-size: 18px;
+      color: #00C4B4
+    }
+
+    a {
+      color: #9db4ff;
+      text-decoration: none
+    }
+
+    a:hover {
+      text-decoration: underline
+    }
+
+    li {
+      margin: 6px 0
+    }
+
+    small {
+      color: #6b7a90;
+      margin-left: 6px;
+      word-break: break-all
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>CineX Sitemap</h1>
+    <p><a href="/">&larr; Back to CineX</a></p>
+    <h2>Pages</h2>
+    <ul>
+      <li><a href="/">Home</a> <small>https://cinex-eosin.vercel.app/</small></li>
+      <li><a href="/movies">Popular Movies</a> <small>https://cinex-eosin.vercel.app/movies</small></li>
+      <li><a href="/tv">Popular TV Shows</a> <small>https://cinex-eosin.vercel.app/tv</small></li>
+      <li><a href="/trending">Trending</a> <small>https://cinex-eosin.vercel.app/trending</small></li>
+      <li><a href="/top-rated">Top Rated Movies</a> <small>https://cinex-eosin.vercel.app/top-rated</small></li>
+      <li><a href="/upcoming">Upcoming Movies</a> <small>https://cinex-eosin.vercel.app/upcoming</small></li>
+      <li><a href="/live-tv">Live TV</a> <small>https://cinex-eosin.vercel.app/live-tv</small></li>
+      <li><a href="/watchlist">My Watchlist</a> <small>https://cinex-eosin.vercel.app/watchlist</small></li>
+      <li><a href="/history">Watch History</a> <small>https://cinex-eosin.vercel.app/history</small></li>
+    </ul>
+    <h2>Movie &amp; TV routes</h2>
+    <p>Every title has its own URL: <code>https://cinex-eosin.vercel.app/movie/{id}-{title-slug}</code> and
+      <code>https://cinex-eosin.vercel.app/tv/{id}-{title-slug}</code>. Run <code>node generate-sitemap.js</code> to
+      list them here.
+    </p>
+  </main>
+</body>
+
+</html>
