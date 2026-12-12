@@ -10,7 +10,8 @@
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <meta content="yes" name="apple-mobile-web-app-capable">
   <meta content="#080C14" name="theme-color">
-  <title>CineX – Watch Movies, TV Shows &amp; Live TV Online</title>
+  <title>CineX &mdash; Watch Movies, TV Shows &amp; Live TV Online</title>
+  <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
   <meta name="description"
     content="CineX is your premium destination to discover trending movies, TV shows, top rated and upcoming releases, and watch Live TV online.">
   <meta name="keywords"
@@ -26,11 +27,11 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://cinex-eosin.vercel.app/">
-  <meta property="og:title" content="CineX – Watch Movies, TV Shows &amp; Live TV Online">
+  <meta property="og:title" content="CineX &mdash; Watch Movies, TV Shows &amp; Live TV Online">
   <meta property="og:description"
     content="Discover trending movies, TV shows, top rated and upcoming releases, and watch Live TV online.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="CineX – Watch Movies, TV Shows &amp; Live TV Online">
+  <meta name="twitter:title" content="CineX &mdash; Watch Movies, TV Shows &amp; Live TV Online">
   <meta name="twitter:description"
     content="Discover trending movies, TV shows, top rated and upcoming releases, and watch Live TV online.">
   <script type="application/ld+json"
@@ -4825,7 +4826,7 @@
       <div class="sidebar-user">
         <div class="sidebar-avatar">C</div>
         <div class="sidebar-user-info">
-          <div class="sidebar-user-name">CineVault User</div>
+          <div class="sidebar-user-name">CineX User</div>
           <div class="sidebar-user-plan">Premium Plan</div>
         </div>
       </div>
@@ -4840,7 +4841,7 @@
         <div>
           <div class="header-page-title" id="header-page-title">Discover</div>
           <div class="header-breadcrumb" id="header-breadcrumb">
-            <span>CineVault</span><span class="header-breadcrumb-sep">&#8250;</span><span
+            <span>CineX</span><span class="header-breadcrumb-sep">&#8250;</span><span
               id="breadcrumb-current">Home</span>
           </div>
         </div>
@@ -5236,8 +5237,7 @@
         <div class="footer-grid">
           <div class="footer-brand">
             <div class="footer-logo">
-              <div class="footer-logo-icon"><i class="fas fa-play"></i></div><span
-                class="footer-logo-text">CineVault</span>
+              <div class="footer-logo-icon"><i class="fas fa-play"></i></div><span class="footer-logo-text">CineX</span>
             </div>
             <p class="footer-desc">Your premium destination for movies, TV shows, and original content. Stream anything,
               anytime.</p>
@@ -5252,7 +5252,7 @@
           </div>
         </div>
         <div class="footer-bottom">
-          <div class="footer-copy">&#169; 2025 CineVault. All rights reserved. Powered by TMDB API.</div>
+          <div class="footer-copy">&#169; 2025 CineX. All rights reserved. Powered by TMDB API.</div>
         </div>
       </div>
     </footer>
@@ -5472,11 +5472,11 @@
   </script>
   <script>
     /* ================================================================
-       CINEVAULT — POPUP & AD BLOCKER v2 (Mobile + Desktop)
+       CineX — POPUP & AD BLOCKER v2 (Mobile + Desktop)
        Anti-PopAds | Sandbox-free | 8-Layer Protection
     ================================================================ */
     (function () {
-      var LOG = function (msg) { console.warn('[CineVault Blocker]', msg); };
+      var LOG = function (msg) { console.warn('[CineX Blocker]', msg); };
 
       var ALLOWED = ['youtube.com', 'youtu.be', 'themoviedb.org',
         'vidapi.xyz', 'vidsrc.to', 'vidsrc.xyz', '2embed.cc',
@@ -5655,7 +5655,7 @@
             LOG('Sweep removed ad iframe: ' + src);
           }
         }
-        /* Remove full-screen fixed overlays with no known CineVault class/id */
+        /* Remove full-screen fixed overlays with no known CineX class/id */
         var allDivs = document.querySelectorAll('div[style*="position:fixed"],div[style*="position: fixed"]');
         for (var j = 0; j < allDivs.length; j++) {
           var d = allDivs[j];
@@ -5691,11 +5691,11 @@
         init();
       }
 
-      console.log('%c [CineVault] Ad & Popup Blocker v2 Active ✓ (Mobile+Desktop) ', 'background:#00C4B4;color:#080C14;font-weight:800;padding:2px 8px;border-radius:3px;');
+      console.log('%c [CineX] Ad & Popup Blocker v2 Active ✓ (Mobile+Desktop) ', 'background:#00C4B4;color:#080C14;font-weight:800;padding:2px 8px;border-radius:3px;');
     })();
 
     /* ================================================================
-       CINEVAULT PREMIUM v2.0 — JAVASCRIPT ENGINE (Untouched Logic)
+       CineX PREMIUM v2.0 — JAVASCRIPT ENGINE (Untouched Logic)
     ================================================================ */
 
     'use strict';
@@ -5739,7 +5739,7 @@
 
     var API = {
       cache: {},
-      fetch: function (url) { if (API.cache[url]) return Promise.resolve(API.cache[url]); return fetch(url).then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); }).then(function (data) { API.cache[url] = data; return data; }).catch(function (e) { console.warn('[CineVault]', e.message, url); return null; }); },
+      fetch: function (url) { if (API.cache[url]) return Promise.resolve(API.cache[url]); return fetch(url).then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); }).then(function (data) { API.cache[url] = data; return data; }).catch(function (e) { console.warn('[CineX]', e.message, url); return null; }); },
       url: function (endpoint, params) { params = params || {}; params.api_key = CFG.API_KEY; var p = []; for (var k in params) { if (params[k] !== undefined && params[k] !== null && params[k] !== '') { p.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k])); } } return CFG.BASE + endpoint + '?' + p.join('&'); },
       trending: function (type, page) { return API.fetch(API.url('/trending/' + (type || 'all') + '/week', { page: page || 1 })); },
       topRated: function (type, page) { return API.fetch(API.url('/' + (type || 'movie') + '/top_rated', { page: page || 1 })); },
@@ -5835,7 +5835,7 @@
 
     var History = { add: function (id, type, title, poster, year) { for (var i = 0; i < State.history.length; i++) { if (State.history[i].id === id) { State.history.splice(i, 1); break; } } State.history.unshift({ id: id, type: type, title: title, poster: poster, year: year, ts: Date.now() }); if (State.history.length > 50) State.history.pop(); saveHistory(); }, render: function () { var gridEl = document.getElementById('history-grid'), emptyEl = document.getElementById('history-empty'); if (!gridEl) return; var items = State.history; if (!items.length) { gridEl.innerHTML = ''; if (emptyEl) emptyEl.classList.remove('hidden'); return; } if (emptyEl) emptyEl.classList.add('hidden'); var html = ''; for (var i = 0; i < items.length; i++) { var item = items[i]; var img = item.poster ? CFG.IMG342 + item.poster : Utils.placeholder(); var date = new Date(item.ts).toLocaleDateString(); html += '<div class="poster-card" onclick="Modal.openFull(' + item.id + ',\'' + item.type + '\')"><div class="poster-card-img-wrap"><img class="poster-card-img" src="' + img + '" alt="' + Utils.escape(item.title) + '" loading="lazy"/><div class="poster-card-grad"></div><div class="pc-play-wrap"><div class="pc-play-btn"><i class="fas fa-play"></i></div></div></div><div class="poster-card-info"><div class="pc-title">' + item.title + '</div><div class="pc-meta"><span>' + (item.year || 'N/A') + '</span><span class="pc-meta-dot">&middot;</span><span style="font-size:10px;color:var(--text-4)">' + date + '</span></div></div></div>'; } gridEl.innerHTML = html; }, clearAll: function () { State.history = []; saveHistory(); this.render(); Toast.show('Watch history cleared', 'info'); } };
 
-    var Share = { current: function () { var data = State.activeData; if (!data) return; var title = data.title || data.name || 'CineVault'; if (navigator.share) { navigator.share({ title: title, url: window.location.href }).catch(function () { }); } else { if (navigator.clipboard) navigator.clipboard.writeText(window.location.href); Toast.show('Link copied!', 'success'); } } };
+    var Share = { current: function () { var data = State.activeData; if (!data) return; var title = data.title || data.name || 'CineX'; if (navigator.share) { navigator.share({ title: title, url: window.location.href }).catch(function () { }); } else { if (navigator.clipboard) navigator.clipboard.writeText(window.location.href); Toast.show('Link copied!', 'success'); } } };
 
     function initStats() { Promise.all([API.fetch(API.url('/discover/movie', { page: 1 })), API.fetch(API.url('/discover/tv', { page: 1 }))]).then(function (results) { var movies = results[0], shows = results[1]; if (movies) { var el = document.getElementById('stat-movies'); if (el) el.textContent = Utils.fmt(movies.total_results); } if (shows) { var el2 = document.getElementById('stat-shows'); if (el2) el2.textContent = Utils.fmt(shows.total_results); } }); }
 
@@ -5845,7 +5845,7 @@
 
     function initGenreChips() { var genres = [{ id: 28, name: 'Action' }, { id: 35, name: 'Comedy' }, { id: 27, name: 'Horror' }, { id: 878, name: 'Sci-Fi' }, { id: 18, name: 'Drama' }, { id: 10749, name: 'Romance' }, { id: 80, name: 'Crime' }, { id: 16, name: 'Animation' }, { id: 14, name: 'Fantasy' }, { id: 53, name: 'Thriller' }, { id: 12, name: 'Adventure' }, { id: 9648, name: 'Mystery' }]; CXGenre.init(genres); var sidebarEl = document.getElementById('sidebar-genres'); if (sidebarEl) { var h2 = ''; for (var j = 0; j < 8; j++) h2 += '<div class="sidebar-genre-chip" onclick="Browse.byGenre(' + genres[j].id + ',\'' + genres[j].name + '\')">' + genres[j].name + '</div>'; sidebarEl.innerHTML = h2; } }
 
-    function loadHomePage() { Prog.start(); Render.skeletons('row-trending', 15); Render.skeletons('row-tvshows', 15); Render.skeletons('row-newreleases', 15); var apiKey = CFG.API_KEY; var hasKey = apiKey && apiKey !== 'YOUR_TMDB_API_KEY_HERE' && apiKey.length > 10; if (!hasKey) { var banner = document.getElementById('api-key-banner'); if (banner) banner.style.display = 'flex'; Prog.done(); return; } Promise.all([API.trending('all', 1), API.topRated('movie', 1), API.popular('tv', 1), API.upcoming(1), API.popular('movie', 1)]).then(function (results) { var trending = results[0], topRated = results[1], tvShows = results[2], upcoming = results[3], nowPlaying = results[4]; if (trending && trending.results) { var spItems = trending.results.filter(function (r) { return r.backdrop_path; }).slice(0, 5); Spotlight.init(spItems); Render.hscrollRow('row-trending', trending.results.filter(function (r) { return r.poster_path; }).slice(0, 15)); Render.compactList('list-top10', trending.results.slice(0, 10)); } if (topRated && topRated.results) { Render.landscapeGrid('grid-toprated', topRated.results.filter(function (r) { return r.backdrop_path; }).slice(0, 6), 'movie'); } if (tvShows && tvShows.results) { Render.hscrollRow('row-tvshows', tvShows.results.filter(function (r) { return r.poster_path; }).slice(0, 15), 'tv'); } if (nowPlaying && nowPlaying.results) { Render.hscrollRow('row-newreleases', nowPlaying.results.filter(function (r) { return r.poster_path; }).slice(0, 15), 'movie'); } if (upcoming && upcoming.results) { Render.landscapeGrid('grid-upcoming', upcoming.results.filter(function (r) { return r.backdrop_path; }).slice(0, 4), 'movie'); } initStats(); initTrendingRibbon(); Prog.done(); }).catch(function (e) { console.error('[CineVault] Home load error:', e); Toast.show('Failed to load content. Check API key.', 'error', 5000); Prog.done(); }); }
+    function loadHomePage() { Prog.start(); Render.skeletons('row-trending', 15); Render.skeletons('row-tvshows', 15); Render.skeletons('row-newreleases', 15); var apiKey = CFG.API_KEY; var hasKey = apiKey && apiKey !== 'YOUR_TMDB_API_KEY_HERE' && apiKey.length > 10; if (!hasKey) { var banner = document.getElementById('api-key-banner'); if (banner) banner.style.display = 'flex'; Prog.done(); return; } Promise.all([API.trending('all', 1), API.topRated('movie', 1), API.popular('tv', 1), API.upcoming(1), API.popular('movie', 1)]).then(function (results) { var trending = results[0], topRated = results[1], tvShows = results[2], upcoming = results[3], nowPlaying = results[4]; if (trending && trending.results) { var spItems = trending.results.filter(function (r) { return r.backdrop_path; }).slice(0, 5); Spotlight.init(spItems); Render.hscrollRow('row-trending', trending.results.filter(function (r) { return r.poster_path; }).slice(0, 15)); Render.compactList('list-top10', trending.results.slice(0, 10)); } if (topRated && topRated.results) { Render.landscapeGrid('grid-toprated', topRated.results.filter(function (r) { return r.backdrop_path; }).slice(0, 6), 'movie'); } if (tvShows && tvShows.results) { Render.hscrollRow('row-tvshows', tvShows.results.filter(function (r) { return r.poster_path; }).slice(0, 15), 'tv'); } if (nowPlaying && nowPlaying.results) { Render.hscrollRow('row-newreleases', nowPlaying.results.filter(function (r) { return r.poster_path; }).slice(0, 15), 'movie'); } if (upcoming && upcoming.results) { Render.landscapeGrid('grid-upcoming', upcoming.results.filter(function (r) { return r.backdrop_path; }).slice(0, 4), 'movie'); } initStats(); initTrendingRibbon(); Prog.done(); }).catch(function (e) { console.error('[CineX] Home load error:', e); Toast.show('Failed to load content. Check API key.', 'error', 5000); Prog.done(); }); }
 
     var LiveTV = {
       servers: [
@@ -5873,7 +5873,7 @@
       }
     };
 
-    document.addEventListener('DOMContentLoaded', function () { Prog.init(); Toast.init(); Sidebar.init(); Modal.init(); Search.init(); initScrollEffects(); initDragScroll(); initGenreChips(); Watchlist.updateSidebarBadge(); document.addEventListener('keydown', function (e) { if (e.key === 'Escape') Modal.closeAll(); }); loadHomePage(); Browse.initInfiniteScroll(); console.log('%c CineVault Premium v2.0 Layout Ready! ', 'background:#00C4B4;color:#080C14;font-size:13px;font-weight:800;padding:4px 12px;border-radius:4px;'); });
+    document.addEventListener('DOMContentLoaded', function () { Prog.init(); Toast.init(); Sidebar.init(); Modal.init(); Search.init(); initScrollEffects(); initDragScroll(); initGenreChips(); Watchlist.updateSidebarBadge(); document.addEventListener('keydown', function (e) { if (e.key === 'Escape') Modal.closeAll(); }); loadHomePage(); Browse.initInfiniteScroll(); console.log('%c CineX Premium v2.0 Layout Ready! ', 'background:#00C4B4;color:#080C14;font-size:13px;font-weight:800;padding:4px 12px;border-radius:4px;'); });
   </script>
 
 
