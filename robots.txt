@@ -3,4 +3,5 @@ Allow: /
 Disallow: /watchlist
 Disallow: /history
 
+Sitemap: https://cinex-eosin.vercel.app/sitemap.html
 Sitemap: https://cinex-eosin.vercel.app/sitemap.xml
